@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Bendito Burguer | Hamburgueria</title>
+<meta name="description" content="Bendito Burguer: hambúrgueres artesanais, porções e adicionais em Ribeirão Pires - SP. Veja o cardápio e faça seu pedido pelo WhatsApp.">
+<meta name="theme-color" content="#050505">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Bendito Burguer | Hamburgueria em Ribeirão Pires">
+<meta property="og:description" content="Cardápio completo, fotos e pedido direto pelo WhatsApp.">
+<meta property="og:image" content="assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600&display=swap">
+<style>
+:root{--bg:#050505;--bg2:#17110e;--ink:#eef2ff;--mute:#9aa6cf;--accent:#ff5d73;--gold:#f5b942;--line:rgba(255,255,255,.12);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;background:var(--bg);scroll-padding-top:84px;overflow-x:hidden}
+body{background:radial-gradient(1200px 700px at 50% 20%,var(--bg2),var(--bg));color:var(--ink);font-family:Inter,system-ui,sans-serif}
+nav{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:16px 5vw;backdrop-filter:blur(10px);background:rgba(5,5,5,.6);border-bottom:1px solid var(--line)}
+.logo{font-family:'Bebas Neue',Impact,sans-serif;font-size:28px;letter-spacing:2px;color:var(--accent)}
+nav a{color:var(--ink);text-decoration:none;font-size:14px;margin-left:22px;opacity:.85}
+.hero{height:100vh;height:100svh;min-height:640px;position:relative}
+.sticky{position:relative;height:100%;overflow:hidden}
+.dim{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 48%,rgba(0,0,0,.15) 0%,#000 78%);opacity:0;pointer-events:none}
+.big{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);font-family:'Bebas Neue',Impact,sans-serif;font-size:min(34vw,420px);letter-spacing:.04em;white-space:nowrap;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.10);background:linear-gradient(90deg,rgba(255,255,255,.07),rgba(255,160,80,.05));-webkit-background-clip:text;background-clip:text;will-change:transform}
+.smoke{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.smoke::before{content:"";position:absolute;left:50%;top:48%;width:70vmin;height:70vmin;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,140,60,.28),transparent 70%)}
+.smoke i{position:absolute;bottom:-25%;width:75vw;height:75vh;border-radius:50%;background:radial-gradient(closest-side,rgba(255,215,170,.34),rgba(190,190,190,.14) 55%,transparent 78%);animation:rise 9s ease-in-out infinite;will-change:transform}
+.smoke i:nth-child(1){left:-15vw}.smoke i:nth-child(2){left:22vw;animation-delay:-3s;animation-duration:11s}.smoke i:nth-child(3){left:52vw;animation-delay:-6s}
+@keyframes rise{0%{transform:translate3d(0,8%,0) scale(1)}50%{transform:translate3d(4vw,-14%,0) scale(1.18)}100%{transform:translate3d(0,8%,0) scale(1)}}
+.stage-wrap{position:absolute;inset:0 0 0 0;display:flex;align-items:center;justify-content:center;padding-bottom:4vh;pointer-events:none}
+.stage{position:relative;width:min(620px,88vw);height:min(62vh,500px);will-change:transform}
+.hb{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transform:scale(.94);transition:opacity .5s,transform .7s;filter:drop-shadow(0 30px 40px rgba(0,0,0,.55))}
+.hb.on{opacity:1;transform:scale(1);animation:flut 6s ease-in-out infinite .7s}
+@keyframes flut{0%,100%{translate:0 0}50%{translate:0 -10px}}
+.layer{position:absolute;left:0;width:400px;will-change:transform;backface-visibility:hidden}
+.layer svg{display:block;width:400px}
+.tag{position:absolute;font-size:13px;color:var(--ink);white-space:nowrap;opacity:0;transition:opacity .25s;pointer-events:none;display:none}
+.tag b{display:block;color:var(--gold);font-weight:600;letter-spacing:.5px}
+.tag span{color:var(--mute)}
+@media(min-width:900px){.tag{display:block}}
+.info{position:absolute;left:5vw;bottom:9vh;max-width:min(420px,70vw)}
+.info h1{font-family:'Bebas Neue',Impact,sans-serif;font-size:clamp(38px,6vw,64px);letter-spacing:1px;line-height:1}
+.info p{color:var(--mute);margin:10px 0 14px;line-height:1.5;font-size:15px}
+.price{font-weight:600;font-size:20px;margin-right:16px}
+.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;padding:13px 20px;border-radius:12px;font-size:15px;box-shadow:0 8px 24px rgba(255,93,115,.35)}
+.btn.ghost{background:transparent;border:1px solid var(--line);box-shadow:none}
+.thumbs{position:absolute;right:4vw;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px}
+.thumbs button{width:56px;height:56px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font-size:24px;cursor:pointer}
+.thumbs button.on{border-color:var(--accent);background:rgba(255,93,115,.15)}
+.hint{position:absolute;left:50%;bottom:3vh;transform:translateX(-50%);font-size:12px;letter-spacing:3px;color:var(--mute);text-transform:uppercase}
+section.menu,section.cta{padding:90px 5vw;max-width:1200px;margin:auto}
+h2{font-family:'Bebas Neue',Impact,sans-serif;font-size:clamp(32px,6vw,44px);letter-spacing:1px;margin-bottom:18px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.chips button{background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--ink);padding:10px 16px;border-radius:12px;cursor:pointer;font:inherit;font-size:14px}
+.chips button.on{border-color:var(--gold);color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:18px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.card .em{font-size:44px}
+.card h3{font-size:18px}
+.card p{color:var(--mute);font-size:14px;line-height:1.45;flex:1}
+.card .row{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.card .btn{padding:10px 14px;font-size:14px}
+.cta{text-align:center}
+.cta p{color:var(--mute);margin:0 auto 22px;max-width:520px;line-height:1.6}
+footer{padding:30px 5vw 50px;text-align:center;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
+.extras{margin-top:36px;padding:22px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.03)}
+.extras h3{font-family:'Bebas Neue',Impact,sans-serif;font-size:28px;letter-spacing:1px;margin-bottom:12px}
+.extras .ex{display:flex;flex-wrap:wrap;gap:10px}
+.extras .ex span{border:1px solid var(--line);border-radius:12px;padding:9px 14px;font-size:14px;color:var(--mute)}
+.extras .ex b{color:var(--gold);font-weight:600}
+.brand{display:block;width:min(420px,88%);margin:0 auto 26px;border-radius:20px;border:1px solid var(--line)}
+.card .ph{margin:-20px -20px 8px;aspect-ratio:4/3;overflow:hidden;border-radius:18px 18px 0 0;background:#0a0a0a}
+.card .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.thumbs button{padding:0;overflow:hidden}
+.thumbs button img{width:100%;height:100%;object-fit:cover;display:block}
+.gallery{padding:70px 0 40px;overflow:hidden}
+.gallery .gh{padding:0 5vw;max-width:1200px;margin:0 auto 26px}
+.gallery .gh p{color:var(--mute);line-height:1.6;max-width:560px}
+.marq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.track{display:flex;width:max-content;animation:slide 145s linear infinite;will-change:transform}
+.marq:hover .track{animation-play-state:paused}
+.track img{height:340px;width:auto;flex:none;margin-right:16px;border-radius:18px;border:1px solid var(--line);display:block;background:#111}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media(max-width:700px){.track img{height:240px}}
+@media(prefers-reduced-motion:reduce){.track{animation:none}.marq{overflow-x:auto}}
+.logo{display:flex;align-items:center;gap:10px}
+.logo img{height:36px;width:auto;display:block;filter:drop-shadow(0 2px 6px rgba(245,185,66,.35))}
+.insta{padding:20px 5vw 60px}
+.ig-card{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:22px;flex-wrap:wrap;padding:28px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(120deg,rgba(255,255,255,.06),rgba(255,255,255,.02))}
+.ig-ic{width:68px;height:68px;border-radius:20px;display:grid;place-items:center;flex:none;background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 62%,#285aeb 92%)}
+.ig-ic svg{width:36px;height:36px}
+.ig-tx{flex:1;min-width:220px}
+.ig-tx h2{font-size:clamp(26px,5vw,32px);margin-bottom:6px}
+.ig-tx p{color:var(--mute);line-height:1.5}
+.ig-tx b{color:var(--gold);font-weight:600}
+.ig-btn{background:linear-gradient(45deg,#f09433,#dc2743 55%,#bc1888);box-shadow:0 8px 24px rgba(220,39,67,.35)}
+@media(max-width:1100px){
+ .stage-wrap{padding-bottom:15vh}
+ .stage{height:min(54vh,460px)}
+ .info{max-width:min(360px,46vw)}
+ .track img{height:290px}
+}
+@media(max-width:820px){
+ html{scroll-padding-top:104px}
+ nav{flex-wrap:wrap;gap:6px 12px;padding:10px 5vw}
+ nav>div:last-child{width:100%;display:flex;justify-content:space-between}
+ nav a{margin-left:0;font-size:13px}
+ .logo{font-size:23px;letter-spacing:1.5px}
+ .logo img{height:28px}
+ .hero{height:auto;min-height:100vh;min-height:100svh}
+ .sticky{height:auto;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:104px 5vw 28px}
+ .stage-wrap{position:relative;inset:auto;order:1;flex:1;min-height:240px;padding:0;align-items:center}
+ .stage{width:100%;max-width:520px;height:min(44vh,400px);margin:0 auto}
+ .thumbs{position:relative;right:auto;top:auto;transform:none;order:2;flex-direction:row;justify-content:center;margin:12px 0 4px}
+ .info{position:relative;left:auto;bottom:auto;max-width:none;order:3;text-align:center}
+ .info p{margin:8px auto 14px;max-width:520px}
+ .price{display:block;margin:0 0 12px}
+ .btn{padding:14px 22px}
+ section.menu,section.cta{padding:56px 5vw}
+ .gallery{padding:48px 0 24px}
+}
+@media(max-width:560px){
+ .grid{grid-template-columns:1fr}
+ .track img{height:230px}
+ .ig-card{padding:22px;text-align:center;justify-content:center}
+ .ig-btn{width:100%;text-align:center}
+ .extras{padding:18px}
+ .thumbs button{width:52px;height:52px}
+}
+@media(max-width:360px){nav a{font-size:12px}.logo span{font-size:20px}}
+@media(min-width:1500px){
+ .stage{width:min(760px,48vw);height:min(66vh,620px)}
+ .info{left:7vw;max-width:480px}
+ .thumbs{right:6vw}
+ .thumbs button{width:64px;height:64px}
+ section.menu,section.cta{max-width:1360px}
+ .grid{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+ .track img{height:400px}
+}
+</style>
+</head>
+<body>
+<nav><div class="logo"><span>BENDITO BURGUER</span><img alt="" src="assets/3a27ebf0e0.webp"></div><div><a href="#inicio">Início</a><a href="#cardapio">Cardápio</a><a href="#instagram">Instagram</a><a href="#contato">Contato</a></div></nav>
+
+<div class="hero" id="inicio">
+ <div class="sticky">
+  <div class="big" id="big">BENDITO</div>
+  <div class="smoke" id="smoke"><i></i><i></i><i></i></div>
+  <div class="dim" id="dim"></div>
+  <div class="stage-wrap"><div class="stage" id="stage"></div></div>
+  <div class="info">
+   <h1 id="hName"></h1>
+   <p id="hDesc"></p>
+   <span class="price" id="hPrice"></span><a class="btn" id="hBtn" target="_blank" rel="noopener">Pedir no WhatsApp</a>
+  </div>
+  <div class="thumbs" id="thumbs"></div>
+  
+ </div>
+</div>
+
+<section class="menu" id="cardapio">
+ <h2>Cardápio</h2>
+ <div class="chips" id="chips"></div>
+ <div class="grid" id="grid"></div>
+ <div class="extras" id="extras"></div>
+</section>
+
+<section class="gallery" id="galeria">
+ <div class="gh"><h2>Nossa casa, nossa gente</h2><p>Chapa quente, lanche saindo na hora e a galera que já passou por aqui.</p></div>
+ <div class="marq"><div class="track" id="track"></div></div>
+</section>
+
+<section class="insta" id="instagram">
+ <div class="ig-card">
+  <div class="ig-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r=".7" fill="#fff"/></svg></div>
+  <div class="ig-tx"><h2>Siga a gente no Instagram</h2><p>Bastidores da chapa, lançamentos e promoções do dia. <b>@benditoburguer00</b></p></div>
+  <a class="btn ig-btn" href="https://www.instagram.com/benditoburguer00/" target="_blank" rel="noopener">Seguir no Instagram</a>
+ </div>
+</section>
+
+<section class="cta" id="contato">
+ <h2>Quer sentir o cheiro da chapa?</h2>
+ <p>Escolha seu lanche e chame no WhatsApp, que a gente prepara. Para combos com batata frita palito e refrigerante lata, acrescente R$ 12,00 ao valor do hambúrguer.</p>
+ <a class="btn" id="ctaBtn" target="_blank" rel="noopener">Falar no WhatsApp</a>
+</section>
+<footer>Bendito Burguer · 216 Av. Francisco Monteiro, Ribeirão Pires, São Paulo · WhatsApp (11) 91477-9440 · <a href="https://www.instagram.com/benditoburguer00/" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none">@benditoburguer00</a></footer>
+
+<script>
+// ===== CONFIGURE AQUI =====
+var WHATS = "5511914779440"; // número do proprietário, com DDI e DDD
+var MENU = [
+ {n:"X Tudo",d:"Hambúrguer de fraldinha 100 g, maionese, bacon, ovo, queijo, alface e tomate.",p:30,c:"Hambúrgueres",e:"🍔"},
+ {n:"Cheddar Duplo",d:"Pão australiano, dois hambúrgueres de fraldinha 100 g, bacon e duplo cheddar.",p:30,c:"Hambúrgueres",e:"🍔"},
+ {n:"Bacon Duplo",d:"Dois hambúrgueres de fraldinha 100 g, duplo bacon, queijo, alface e tomate.",p:30,c:"Hambúrgueres",e:"🍔"},
+ {n:"Cheddar",d:"Pão australiano, hambúrguer de fraldinha 100 g, bacon e cheddar.",p:23,c:"Hambúrgueres",e:"🍔"},
+ {n:"X Egg",d:"Hambúrguer de carne 100 g, ovo, queijo, alface e tomate.",p:23,c:"Hambúrgueres",e:"🍔"},
+ {n:"X Salada",d:"Hambúrguer de fraldinha 100 g, maionese, queijo, alface e tomate.",p:22,c:"Hambúrgueres",e:"🍔"},
+ {n:"X Bacon",d:"Hambúrguer de fraldinha 100 g, bacon e queijo.",p:22,c:"Hambúrgueres",e:"🍔"},
+ {n:"X Duplo",d:"Dois hambúrgueres de fraldinha 100 g, maionese e queijo.",p:22,c:"Hambúrgueres",e:"🍔"},
+ {n:"X Burguer",d:"Hambúrguer de fraldinha 100 g, maionese e queijo.",p:16,c:"Hambúrgueres",e:"🍔"},
+ {n:"Batata frita simples",d:"Porção de batata frita.",p:20,c:"Porções",e:"🍟"},
+ {n:"Batata frita completa",d:"Batata frita com cheddar, bacon e catupiry.",p:35,c:"Porções",e:"🍟"},
+ {n:"Batata frita com calabresa",d:"Batata frita com calabresa.",p:35,c:"Porções",e:"🍟"},
+ {n:"Calabresa acebolada",d:"Porção de calabresa acebolada.",p:30,c:"Porções",e:"🌭"},
+ {n:"Nuggets",d:"Porção de nuggets.",p:25,c:"Porções",e:"🍗"}
+];
+// ==========================
+var IMG = {"X Bacon": "assets/24c075fc48.jpg", "Cheddar Duplo": "assets/6eadb2d4e8.jpg", "Cheddar": "assets/a441986023.jpg", "X Burguer": "assets/59e506a333.jpg", "X Duplo": "assets/7b28a4d186.jpg", "X Salada": "assets/0a3b1a5e86.jpg", "X Egg": "assets/2dbbfed2f9.jpg", "X Tudo": "assets/6cefd5bd5f.jpg", "Bacon Duplo": "assets/3e0c641c3d.jpg"};
+IMG["Nuggets"]="assets/07f50bbc42.jpg";
+IMG["Batata frita completa"]="assets/248f0aa2e0.jpg";
+IMG["Calabresa acebolada"]="assets/d114fa9ccc.jpg";
+IMG["Batata frita simples"]="assets/3437a53b8a.jpg";
+IMG["Batata frita com calabresa"]="assets/64836954de.jpg";
+var HERO = MENU.slice(0,3);
+var ADD=[["Hambúrguer",5],["Bacon",4],["Ovo",3],["Cheddar",3],["Catupiry",3]];
+var money = function(v){return "R$ "+v.toFixed(2).replace(".",",")};
+var wa = function(msg){return "https://wa.me/"+WHATS+"?text="+encodeURIComponent(msg)};
+var order = function(it){return msgUrl(it,"")};
+function msgUrl(it,nome){
+ var hi=nome?"Oi! Meu nome é "+nome+".":"Oi!";
+ if(!it)return wa(hi+" Vim pelo site da Bendito Burguer e gostaria de fazer um pedido.");
+ var m=hi+" Gostaria de fazer um pedido: "+it.n+" ("+money(it.p)+").";
+ if(it.c==="Hambúrgueres")m+=" Vocês têm combo com batata e bebida? Quais os valores?";
+ return wa(m);
+}
+
+
+// fotos dos lanches da tela inicial
+var HB = {"X Tudo": "assets/fee658765b.webp", "Cheddar Duplo": "assets/6fd0072b78.webp", "Bacon Duplo": "assets/31ebc3e3fc.webp"};
+var stage=document.getElementById("stage"), HBI={};
+Object.keys(HB).forEach(function(n){var im=document.createElement("img"); im.src=HB[n]; im.alt=n; im.className="hb"; stage.appendChild(im); HBI[n]=im; if(im.decode)im.decode().catch(function(){})});
+function showBurger(n){Object.keys(HBI).forEach(function(k){HBI[k].className=k===n?"hb on":"hb"})}
+
+// parallax: o fundo, a fumaça e o lanche se movem em velocidades diferentes (rolagem e mouse)
+var big=document.getElementById("big"), smoke=document.getElementById("smoke");
+var mx=0,my=0,tmx=0,tmy=0,lastKey="";
+addEventListener("mousemove",function(e){tmx=e.clientX/innerWidth-.5; tmy=e.clientY/innerHeight-.5},{passive:true});
+function frame(){
+ mx+=(tmx-mx)*.07; my+=(tmy-my)*.07;
+ var y=Math.min(scrollY,innerHeight*1.3), key=y.toFixed(1)+"|"+mx.toFixed(3)+"|"+my.toFixed(3);
+ if(key!==lastKey){
+  lastKey=key;
+  stage.style.transform="translate3d("+(mx*16)+"px,"+(y*.14+my*10)+"px,0)";
+  big.style.transform="translate(calc(-50% + "+(mx*-30)+"px),calc(-50% + "+(y*.4+my*-14)+"px))";
+  smoke.style.transform="translate3d("+(mx*-22)+"px,"+(y*.24)+"px,0)";
+ }
+ requestAnimationFrame(frame);
+}
+frame();
+
+// carrossel de fotos reais
+var GAL = ["assets/441609465a.jpg", "assets/1a6a344551.jpg", "assets/1d9e599ded.jpg", "assets/f835bd3d48.jpg", "assets/441609465a.jpg", "assets/b688246f5d.jpg", "assets/ce78596b51.jpg", "assets/3a1f24c9fd.jpg", "assets/445efed9fd.jpg", "assets/fb5fcc0bdf.jpg", "assets/25b2efb675.jpg", "assets/cc51dca4d1.jpg", "assets/cec11b087e.jpg", "assets/64a1167288.jpg", "assets/5c5378681a.jpg", "assets/e852fe4bce.jpg", "assets/b12333382d.jpg", "assets/756601d05f.jpg", "assets/a41f5ab36d.jpg", "assets/df76767bde.jpg", "assets/cecf605e27.jpg", "assets/893daad7c2.jpg", "assets/e5986bca64.jpg", "assets/82691b5490.jpg", "assets/5a832b7e02.jpg", "assets/fb67c72f0d.jpg", "assets/846a977122.jpg", "assets/76d1055e32.jpg", "assets/74b0a35ef8.jpg"];
+(function(){var tr=document.getElementById("track"),h="";for(var r=0;r<2;r++)GAL.forEach(function(u){h+='<img alt="Foto do Bendito Burguer" loading="lazy" decoding="async" src="'+u+'">'});tr.innerHTML=h})();
+
+// troca de lanche no hero
+var th=document.getElementById("thumbs");
+function setHero(i){
+ var it=HERO[i]; showBurger(it.n);
+ document.getElementById("hName").textContent=it.n; document.getElementById("hDesc").textContent=it.d;
+ document.getElementById("hPrice").textContent=money(it.p); document.getElementById("hBtn").href=order(it); document.getElementById("hBtn").setAttribute("data-wa","1"); document.getElementById("hBtn").setAttribute("data-i",MENU.indexOf(it));
+ Array.prototype.forEach.call(th.children,function(b,j){b.className=j===i?"on":""});
+}
+HERO.forEach(function(it,i){var b=document.createElement("button");b.innerHTML=IMG[it.n]?'<img alt="" src="'+IMG[it.n]+'">':"🍔";b.setAttribute("aria-label",it.n);b.onclick=function(){setHero(i)};th.appendChild(b)});
+setHero(0);
+
+// cardápio
+var cats=["Todos"].concat(MENU.map(function(m){return m.c}).filter(function(c,i,a){return a.indexOf(c)===i}));
+var chips=document.getElementById("chips"), grid=document.getElementById("grid");
+function render(cat){
+ Array.prototype.forEach.call(chips.children,function(b){b.className=b.textContent===cat?"on":""});
+ grid.innerHTML="";
+ MENU.filter(function(m){return cat==="Todos"||m.c===cat}).forEach(function(m){
+  var c=document.createElement("div"); c.className="card";
+  c.innerHTML=(IMG[m.n]?'<div class="ph"><img loading="lazy" alt="'+m.n+'" src="'+IMG[m.n]+'"></div>':'<div class="em">'+m.e+'</div>')+'<h3>'+m.n+'</h3><p>'+m.d+'</p><div class="row"><b>'+money(m.p)+'</b><a class="btn" target="_blank" rel="noopener" data-wa="1" data-i="'+MENU.indexOf(m)+'" href="'+order(m)+'">Pedir</a></div>';
+  grid.appendChild(c);
+ });
+}
+cats.forEach(function(c){var b=document.createElement("button");b.textContent=c;b.onclick=function(){render(c)};chips.appendChild(b)});
+render("Todos");
+document.getElementById("extras").innerHTML='<h3>Adicionais</h3><div class="ex">'+ADD.map(function(a){return "<span>"+a[0]+" <b>+ "+money(a[1])+"</b></span>"}).join("")+"</div>";
+document.getElementById("ctaBtn").href=msgUrl(null,""); document.getElementById("ctaBtn").setAttribute("data-wa","1");
+</script>
+</body>
+</html>
