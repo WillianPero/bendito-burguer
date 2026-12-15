@@ -1,81 +1,88 @@
-# Bendito Burguer - site da hamburgueria
+# 🍔 Bendito Burguer — Website Oficial
 
-Site estático (HTML, CSS e JavaScript puros), pronto para o **GitHub Pages**. Não precisa de build nem de instalação.
+<p align="center">
+  <strong>Uma experiência digital para aproximar o sabor da marca dos seus clientes.</strong>
+</p>
 
-## Estrutura
+<p align="center">
+  🌐 <a href="https://willianpero.github.io/bendito-burguer/">Acessar Website</a>
+</p>
 
-```
-index.html         página inteira (cardápio, carrossel, Instagram, contato)
-404.html           página mostrada quando o endereço não existe
-assets/            fotos, emblema, favicon e imagem de compartilhamento
-robots.txt         libera os buscadores
-.nojekyll          faz o GitHub Pages servir os arquivos como estão
-CNAME.exemplo      modelo do arquivo CNAME (veja a parte do domínio)
-```
+---
 
-## 1. Publicar no GitHub Pages (endereço gratuito)
+## 📌 Sobre o Projeto
 
-1. No GitHub, crie um repositório novo (por exemplo `benditoburguer`), público.
-2. Envie **todos** os arquivos desta pasta para a raiz do repositório (incluindo a pasta `assets` e o arquivo `.nojekyll`, que é oculto).
-3. No repositório, abra **Settings > Pages**.
-4. Em **Build and deployment**, escolha **Deploy from a branch**, branch `main` e pasta `/ (root)`. Clique em **Save**.
-5. Em alguns minutos o site abre em `https://SEU-USUARIO.github.io/benditoburguer/`.
+O **Bendito Burguer** é um projeto de desenvolvimento web criado para fortalecer a presença digital de uma hamburgueria, apresentar sua identidade, divulgar seus produtos e facilitar o contato entre clientes e estabelecimento.
 
-Os caminhos das imagens são relativos, então o site funciona tanto nesse endereço (com o nome do repositório) quanto em um domínio próprio.
+O site foi pensado para proporcionar uma navegação intuitiva, valorizar a identidade visual da marca e transformar visitantes em potenciais clientes por meio de uma experiência simples e direta.
 
-## 2. Usar o domínio do cliente
+Mais do que uma página institucional, o projeto funciona como um canal digital de divulgação e relacionamento com o público.
 
-Peça ao proprietário o domínio (por exemplo `benditoburguer.com.br`) e acesso ao painel onde ele foi registrado (Registro.br, GoDaddy, Hostinger etc.).
+## 🎯 Objetivos
 
-**Ordem recomendada** (a documentação do GitHub orienta adicionar o domínio no GitHub **antes** de mexer no DNS):
+- Fortalecer a presença digital da marca.
+- Apresentar a hamburgueria e seus produtos.
+- Facilitar a realização de pedidos pelo WhatsApp.
+- Aproximar a marca dos clientes por meio das redes sociais.
+- Oferecer uma experiência de navegação simples e intuitiva.
+- Divulgar informações importantes sobre produtos, localização e atendimento.
 
-1. No repositório, **Settings > Pages > Custom domain**: digite o domínio (ex.: `www.benditoburguer.com.br`) e salve. O GitHub cria o arquivo `CNAME` sozinho. Se preferir criar à mão, crie um arquivo chamado `CNAME` (sem extensão) na raiz, com apenas o domínio escrito dentro (veja `CNAME.exemplo`).
-2. No painel de DNS do domínio, crie os registros abaixo.
+## ✨ Funcionalidades
 
-**Se o site for em `www.seudominio.com.br` (mais simples):**
+### 🏠 Página inicial
+Apresentação da identidade da Bendito Burguer, com destaque para a marca e acesso rápido às principais áreas do site.
 
-| Tipo | Nome | Valor |
-|---|---|---|
-| CNAME | `www` | `SEU-USUARIO.github.io` |
+### 🍔 Cardápio
+Área dedicada à apresentação dos produtos, permitindo que os visitantes conheçam as opções disponíveis.
 
-O valor aponta para `SEU-USUARIO.github.io`, **sem** o nome do repositório.
+### 📲 Pedidos pelo WhatsApp
+Integração com o WhatsApp para facilitar o contato direto com a hamburgueria e tornar o processo de solicitação de pedidos mais rápido e acessível.
 
-**Se também quiser abrir em `seudominio.com.br` (sem www):**
+### 📸 Integração com Instagram
+Conexão com o perfil oficial da marca, permitindo que os visitantes acompanhem novidades, promoções, lançamentos e bastidores.
 
-| Tipo | Nome | Valor |
-|---|---|---|
-| A | `@` | `185.199.108.153` |
-| A | `@` | `185.199.109.153` |
-| A | `@` | `185.199.110.153` |
-| A | `@` | `185.199.111.153` |
+Instagram: [@benditoburguer00](https://www.instagram.com/benditoburguer00/)
 
-Opcional, para IPv6 (registros AAAA no nome `@`): `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`.
+### 📍 Informações de contato
+Disponibilização de informações essenciais para os clientes:
 
-Com os dois configurados (www e sem www), o GitHub redireciona um para o outro.
+- Endereço: Av. Francisco Monteiro, 216.
+- Cidade: Ribeirão Pires – SP.
+- WhatsApp: (11) 91477-9440.
 
-3. Aguarde a propagação do DNS, que pode levar até 24 horas.
-4. Volte em **Settings > Pages** e marque **Enforce HTTPS** quando a opção ficar disponível (o certificado é gratuito).
+### 🍟 Divulgação de combos
+Apresentação de uma opção de personalização dos pedidos: acréscimo de R$ 12,00 ao valor do hambúrguer para adicionar batata frita palito e refrigerante em lata.
 
-Cuidados:
-- Apague registros antigos que conflitem (A ou CNAME do mesmo nome apontando para outro lugar).
-- Não use registros curinga (`*.seudominio.com.br`).
-- Se o domínio estiver no Registro.br, os registros são criados em "Editar zona" (DNS do próprio Registro.br) ou no provedor de DNS que o cliente usar.
+## 💻 Experiência do Usuário (UX/UI)
 
-## 3. O que editar quando precisar
+O projeto prioriza uma experiência de navegação objetiva, com foco em:
 
-Tudo fica no `index.html`.
+- Navegação organizada por seções.
+- Acesso facilitado às principais informações.
+- Chamadas para ação direcionadas à realização de pedidos.
+- Integração entre site e canais de comunicação.
+- Apresentação da identidade da hamburgueria.
+- Jornada simplificada entre conhecer os produtos e entrar em contato.
 
-- **Número do WhatsApp:** procure `var WHATS` (formato `55` + DDD + número, sem símbolos). Hoje: `5511914779440`.
-- **Cardápio e preços:** procure `var MENU` (nome, descrição, preço `p`, categoria `c`).
-- **Adicionais:** procure `var ADD`.
-- **Instagram:** procure `instagram.com/benditoburguer00` (aparece no menu, na seção do Instagram e no rodapé).
-- **Endereço:** procure `216 Av. Francisco Monteiro` (rodapé).
-- **Fotos do carrossel:** procure `var GAL` (lista de arquivos dentro de `assets`). Para trocar uma foto, coloque a nova em `assets` e troque o nome na lista.
-- **Foto de um item do cardápio:** procure `var IMG` e as linhas `IMG["Nome do item"]=`.
+## 🛠️ Tecnologias e Hospedagem
 
-## 4. Antes de divulgar
+**Publicação:** GitHub Pages.
 
-- **Imagem de compartilhamento (WhatsApp, Instagram, Facebook):** no `index.html`, a linha `<meta property="og:image" content="assets/og.jpg">` deve ter o endereço completo depois que o domínio estiver ativo, por exemplo `content="https://www.seudominio.com.br/assets/og.jpg"`. Sem isso, algumas redes não mostram a miniatura.
-- **Fotos de clientes:** o carrossel mostra clientes de rosto aberto. Confirme com eles que podem aparecer em um site público.
-- **Teste os botões de pedido:** clique em "Pedir" em um lanche e confira se o WhatsApp abre no número certo com a mensagem pronta.
-- **Fontes:** o site usa a fonte Bebas Neue e Inter, carregadas do Google Fonts. Precisa de internet para aparecerem.
+O projeto está publicado em uma estrutura de hospedagem estática, permitindo acesso público pela internet.
+
+## 🌐 Acesse o Projeto
+
+**Website:** https://willianpero.github.io/bendito-burguer/
+
+## 📈 Proposta de Valor
+
+O Bendito Burguer demonstra como uma presença digital bem estruturada pode contribuir para pequenos negócios, oferecendo um canal próprio de comunicação com os clientes.
+
+A solução centraliza informações, fortalece a identidade da marca, amplia os pontos de contato com o público e facilita o acesso ao atendimento.
+
+---
+
+<p align="center">
+  <strong>BENDITO BURGUER 🍔</strong><br>
+  Sabor, identidade e presença digital.
+</p>
